@@ -1,905 +1,908 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5f2ec">
-    <meta name="description" content="An independent artist's curated collection of original artwork.">
-    <title>Ishu — The Art Atelier</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-
-    <style>
-        :root {
-            --paper: #f5f2ec;
-            --white: #fffefa;
-            --ink: #24231f;
-            --muted: #827c71;
-            --gold: #a78a5d;
-            --line: #ded9cf;
-            --serif: 'Cormorant Garamond', serif;
-            --sans: 'DM Sans', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: var(--paper);
-            color: var(--ink);
-            font-family: var(--sans);
-            font-weight: 300;
-            overflow-x: hidden;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        /* NAVIGATION */
-
-        .nav {
-            height: 85px;
-            padding: 0 7%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--line);
-            background: var(--paper);
-            position: relative;
-            z-index: 5;
-        }
-
-        .brand {
-            font: 600 32px var(--serif);
-            letter-spacing: 1px;
-        }
-
-        .brand span {
-            color: var(--gold);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 36px;
-        }
-
-        .nav-links a {
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            transition: color .3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--gold);
-        }
-
-        .menu-btn {
-            display: none;
-            background: none;
-            border: 0;
-            font-size: 25px;
-            cursor: pointer;
-        }
-
-        /* HERO */
-
-        .hero {
-            height: auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            padding: 65px 9%;
-            gap: 6%;
-        }
-
-        .hero-text {
-            max-width: 520px;
-        }
-
-        .eyebrow {
-            color: var(--gold);
-            font-size: 10px;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-bottom: 28px;
-        }
-
-        .hero h1 {
-            font: 400 clamp(55px, 7vw, 96px)/.92 var(--serif);
-            letter-spacing: -2px;
-        }
-
-        .hero h1 em {
-            font-weight: 400;
-            color: var(--gold);
-        }
-
-        .hero-desc {
-            color: var(--muted);
-            line-height: 2;
-            font-size: 13px;
-            max-width: 370px;
-            margin: 30px 0;
-        }
-
-        .primary-btn {
-            display: inline-block;
-            background: var(--ink);
-            color: white;
-            padding: 17px 30px;
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            transition: .3s;
-        }
-
-        .primary-btn:hover {
-            background: var(--gold);
-            transform: translateY(-3px);
-        }
-
-        .hero-image {
-            height: auto;
-            position: relative;
-            background: #e7dfd3;
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .image-caption {
-            position: absolute;
-            bottom: -30px;
-            right: 0;
-            font-size: 9px;
-            letter-spacing: 2px;
-            color: var(--muted);
-            text-transform: uppercase;
-        }
-
-        /* INTRO STRIP */
-
-        .intro-strip {
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-            padding: 28px 8%;
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-            color: var(--muted);
-            font-size: 9px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        /* SECTION HEADINGS */
-
-        .section {
-            padding: 115px 9%;
-        }
-
-        .section-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            margin-bottom: 55px;
-        }
-
-        .section-label {
-            font-size: 10px;
-            letter-spacing: 3px;
-            color: var(--gold);
-            text-transform: uppercase;
-            margin-bottom: 15px;
-        }
-
-        .section-title {
-            font: 400 clamp(42px, 5vw, 65px)/1 var(--serif);
-        }
-
-        .section-note {
-            color: var(--muted);
-            font-size: 11px;
-            line-height: 1.8;
-            max-width: 230px;
-        }
-
-        /* FILTERS */
-
-        .filters {
-            display: flex;
-            gap: 25px;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-        }
-
-        .filters button {
-            border: none;
-            background: none;
-            cursor: pointer;
-            color: var(--muted);
-            font: 10px var(--sans);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding-bottom: 8px;
-        }
-
-        .filters button.active {
-            color: var(--ink);
-            border-bottom: 1px solid var(--gold);
-        }
-
-        /* ARTWORK GRID */
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 50px 24px;
-        }
-
-        .art-card {
-            cursor: pointer;
-        }
-
-        .art-card:nth-child(6n+1),
-        .art-card:nth-child(6n+4) {
-            grid-column: span 7;
-        }
-
-        .art-card:nth-child(6n+2),
-        .art-card:nth-child(6n+3),
-        .art-card:nth-child(6n+5),
-        .art-card:nth-child(6n+6) {
-            grid-column: span 5;
-        }
-
-        .art-image {
-            overflow: hidden;
-            background: #e9e2d7;
-            aspect-ratio: 4 / 5;
-        }
-
-        .art-card:nth-child(6n+1) .art-image,
-        .art-card:nth-child(6n+4) .art-image {
-            aspect-ratio: 5 / 4;
-        }
-
-        .art-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .8s cubic-bezier(.2, .7, .2, 1);
-        }
-
-        .art-card:hover .art-image img {
-            transform: scale(1.045);
-        }
-
-        .art-meta {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            padding-top: 17px;
-        }
-
-        .art-meta h3 {
-            font: 500 26px var(--serif);
-        }
-
-        .art-meta p {
-            color: var(--muted);
-            font-size: 10px;
-            letter-spacing: 1px;
-            margin-top: 5px;
-        }
-
-        .art-number {
-            color: var(--gold);
-            font: 18px var(--serif);
-        }
-
-        /* STATEMENT */
-
-        .statement {
-            background: #e9e4da;
-            padding: 120px 12%;
-            text-align: center;
-        }
-
-        .statement .quote {
-            max-width: 850px;
-            margin: auto;
-            font: 400 clamp(36px, 5vw, 65px)/1.15 var(--serif);
-        }
-
-        .statement .quote em {
-            color: var(--gold);
-        }
-
-        .statement .signature {
-            margin-top: 35px;
-            color: var(--muted);
-            font-size: 10px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        /* ABOUT */
-
-        .about-layout {
-            display: grid;
-            grid-template-columns: .9fr 1.1fr;
-            gap: 10%;
-            align-items: center;
-        }
-
-        .about-image {
-            height: 500px;
-            background: #e7dfd3;
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .about-copy h2 {
-            font: 400 58px/.98 var(--serif);
-            margin-bottom: 30px;
-        }
-
-        .about-copy p {
-            font-size: 13px;
-            line-height: 2.2;
-            color: var(--muted);
-            margin-bottom: 20px;
-        }
-
-        /* CONTACT */
-
-        .contact {
-            background: var(--ink);
-            color: var(--white);
-            text-align: center;
-            padding: 110px 20px;
-        }
-
-        .contact .section-label {
-            color: #c4a77b;
-        }
-
-        .contact h2 {
-            font: 400 clamp(50px, 7vw, 85px)/1 var(--serif);
-            margin-bottom: 25px;
-        }
-
-        .contact p {
-            font-size: 12px;
-            color: #b8b2a7;
-            line-height: 2;
-        }
-
-        .contact-link {
-            display: inline-block;
-            border-bottom: 1px solid var(--gold);
-            padding: 12px 0;
-            margin-top: 30px;
-            color: #d2b78c;
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: var(--ink);
-            border-top: 1px solid #46433c;
-            padding: 28px 8%;
-            display: flex;
-            justify-content: space-between;
-            color: #a9a398;
-            font-size: 9px;
-            letter-spacing: 1px;
-        }
-
-        /* MODAL */
-
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(20, 19, 17, .96);
-            z-index: 20;
-            align-items: center;
-            justify-content: center;
-            padding: 25px;
-        }
-
-        .modal-inner {
-            text-align: center;
-            max-width: 850px;
-            width: 100%;
-            color: white;
-        }
-
-        .modal img {
-            max-height: 75vh;
-            max-width: 100%;
-            margin: auto;
-            object-fit: contain;
-        }
-
-        .modal h3 {
-            font: 32px var(--serif);
-            margin-top: 18px;
-        }
-
-        .modal p {
-            color: #c4bcae;
-            font-size: 11px;
-            margin-top: 8px;
-        }
-
-        .close {
-            position: absolute;
-            right: 35px;
-            top: 20px;
-            font-size: 35px;
-            cursor: pointer;
-            color: white;
-            background: none;
-            border: 0;
-        }
-
-        /* ANIMATION */
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: opacity .8s ease, transform .8s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* RESPONSIVE */
-
-        @media(max-width: 760px) {
-            .nav {
-                height: 72px;
-            }
-
-            .menu-btn {
-                display: block;
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 72px;
-                left: 0;
-                right: 0;
-                background: var(--paper);
-                padding: 25px;
-                flex-direction: column;
-                gap: 25px;
-                border-bottom: 1px solid var(--line);
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .hero-image {
-                height: auto;
-                background: transparent;
-            }
-
-            .hero-image img {
-                width: 100%;
-                height: auto;
-                object-fit: unset;
-            }
-
-            .section {
-                padding: 80px 7%;
-            }
-
-            .section-top {
-                display: block;
-            }
-
-            .section-note {
-                margin-top: 20px;
-            }
-
-            .gallery {
-                gap: 35px 14px;
-            }
-
-            .art-card:nth-child(n) {
-                grid-column: span 6;
-            }
-
-            .art-card:nth-child(n) .art-image {
-                aspect-ratio: 3 / 4;
-            }
-
-            .art-meta h3 {
-                font-size: 20px;
-            }
-
-            .about-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .about-image {
-                height: 400px;
-            }
-
-            .about-copy h2 {
-                margin-top: 35px;
-            }
-
-            footer {
-                flex-direction: column;
-                gap: 15px;
-                text-align: center;
-            }
-        }
-
-        @media(max-width: 430px) {
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .art-card:nth-child(n) {
-                grid-column: span 12;
-            }
-
-            .art-card:nth-child(n) .art-image {
-                aspect-ratio: 4 / 5;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f2ec">
+<meta name="description" content="An independent artist's curated collection of original artwork.">
+<title>Ishu — The Art Atelier</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f5f2ec;
+  --white: #fffefa;
+  --ink: #24231f;
+  --muted: #827c71;
+  --gold: #a78a5d;
+  --line: #ded9cf;
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { display: block; max-width: 100%; }
+
+/* NAVIGATION */
+
+.nav {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  position: relative;
+  z-index: 5;
+}
+
+.brand {
+  font: 600 32px var(--serif);
+  letter-spacing: 1px;
+}
+
+.brand span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+}
+
+.nav-links a {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color .3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 670px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 65px 9%;
+  gap: 6%;
+}
+
+.hero-text { max-width: 520px; }
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font: 400 clamp(55px, 7vw, 96px)/.92 var(--serif);
+  letter-spacing: -2px;
+}
+
+.hero h1 em {
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.hero-desc {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 13px;
+  max-width: 370px;
+  margin: 30px 0;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: var(--ink);
+  color: white;
+  padding: 17px 30px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: var(--gold);
+  transform: translateY(-3px);
+}
+
+.hero-image {
+  height: 520px;
+  position: relative;
+  background: #e7dfd3;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: -30px;
+  right: 0;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 8%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* SECTION HEADINGS */
+
+.section {
+  padding: 115px 9%;
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 55px;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font: 400 clamp(42px, 5vw, 65px)/1 var(--serif);
+}
+
+.section-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  max-width: 230px;
+}
+
+/* FILTERS */
+
+.filters {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filters button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+  font: 10px var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+}
+
+.filters button.active {
+  color: var(--ink);
+  border-bottom: 1px solid var(--gold);
+}
+
+/* ARTWORK GRID */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 50px 24px;
+}
+
+.art-card { cursor: pointer; }
+
+.art-card:nth-child(6n+1),
+.art-card:nth-child(6n+4) { grid-column: span 7; }
+
+.art-card:nth-child(6n+2),
+.art-card:nth-child(6n+3),
+.art-card:nth-child(6n+5),
+.art-card:nth-child(6n+6) { grid-column: span 5; }
+
+.art-image {
+  overflow: hidden;
+  background: #e9e2d7;
+  aspect-ratio: 4 / 5;
+}
+
+.art-card:nth-child(6n+1) .art-image,
+.art-card:nth-child(6n+4) .art-image {
+  aspect-ratio: 5 / 4;
+}
+
+.art-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.art-card:hover .art-image img {
+  transform: scale(1.045);
+}
+
+.art-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 17px;
+}
+
+.art-meta h3 {
+  font: 500 26px var(--serif);
+}
+
+.art-meta p {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+.art-number {
+  color: var(--gold);
+  font: 18px var(--serif);
+}
+
+/* STATEMENT */
+
+.statement {
+  background: #e9e4da;
+  padding: 120px 12%;
+  text-align: center;
+}
+
+.statement .quote {
+  max-width: 850px;
+  margin: auto;
+  font: 400 clamp(36px, 5vw, 65px)/1.15 var(--serif);
+}
+
+.statement .quote em { color: var(--gold); }
+
+.statement .signature {
+  margin-top: 35px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ABOUT */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 10%;
+  align-items: center;
+}
+
+.about-image {
+  height: 500px;
+  background: #e7dfd3;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-copy h2 {
+  font: 400 58px/.98 var(--serif);
+  margin-bottom: 30px;
+}
+
+.about-copy p {
+  font-size: 13px;
+  line-height: 2.2;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--ink);
+  color: var(--white);
+  text-align: center;
+  padding: 110px 20px;
+}
+
+.contact .section-label { color: #c4a77b; }
+
+.contact h2 {
+  font: 400 clamp(50px, 7vw, 85px)/1 var(--serif);
+  margin-bottom: 25px;
+}
+
+.contact p {
+  font-size: 12px;
+  color: #b8b2a7;
+  line-height: 2;
+}
+
+.contact-link {
+  display: inline-block;
+  border-bottom: 1px solid var(--gold);
+  padding: 12px 0;
+  margin-top: 30px;
+  color: #d2b78c;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--ink);
+  border-top: 1px solid #46433c;
+  padding: 28px 8%;
+  display: flex;
+  justify-content: space-between;
+  color: #a9a398;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* MODAL */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20,19,17,.96);
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.modal-inner {
+  text-align: center;
+  max-width: 850px;
+  width: 100%;
+  color: white;
+}
+
+.modal img {
+  max-height: 75vh;
+  max-width: 100%;
+  margin: auto;
+  object-fit: contain;
+}
+
+.modal h3 {
+  font: 32px var(--serif);
+  margin-top: 18px;
+}
+
+.modal p {
+  color: #c4bcae;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.close {
+  position: absolute;
+  right: 35px;
+  top: 20px;
+  font-size: 35px;
+  cursor: pointer;
+  color: white;
+  background: none;
+  border: 0;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 760px) {
+  .nav { height: 72px; }
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    padding: 25px;
+    flex-direction: column;
+    gap: 25px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 70px 7%;
+  }
+
+  .hero-image { height: 420px; }
+
+  .section { padding: 80px 7%; }
+
+  .section-top {
+    display: block;
+  }
+
+  .section-note { margin-top: 20px; }
+
+  .gallery { gap: 35px 14px; }
+
+  .art-card:nth-child(n) { grid-column: span 6; }
+  .art-card:nth-child(n) .art-image { aspect-ratio: 3 / 4; }
+
+  .art-meta h3 { font-size: 20px; }
+
+  .about-layout { grid-template-columns: 1fr; }
+  .about-image { height: 400px; }
+
+  .about-copy h2 { margin-top: 35px; }
+
+  footer {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+@media(max-width: 430px) {
+  .gallery { grid-template-columns: 1fr; }
+  .art-card:nth-child(n) { grid-column: span 12; }
+  .art-card:nth-child(n) .art-image { aspect-ratio: 4 / 5; }
+}
+
+/* ORIGINAL ARTWORK PROPORTIONS — never crop or stretch images */
+.hero-image {
+  height: auto;
+  min-height: 0;
+  background: transparent;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.art-image {
+  height: auto;
+  aspect-ratio: auto;
+  overflow: visible;
+  background: transparent;
+}
+
+.art-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: none;
+}
+
+.art-card:hover .art-image img {
+  transform: none;
+}
+
+.about-image {
+  height: auto;
+  background: transparent;
+}
+
+.about-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Keep the full image visible on smaller screens as well */
+@media (max-width: 760px) {
+  .hero-image,
+  .about-image {
+    height: auto;
+  }
+
+  .art-image {
+    height: auto;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 430px) {
+  .art-image {
+    height: auto;
+    aspect-ratio: auto;
+  }
+}
+
+</style>
 </head>
 
 <body>
 
-    <nav class="nav">
-        <a class="brand" href="#home">ISHU ART WORKS<span></span></a>
+<nav class="nav">
+  <a class="brand" href="#home">ISHU ART WORKS<span></span></a>
 
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
 
-        <div class="nav-links" id="navLinks">
-            <a href="#home">Home</a>
-            <a href="#gallery">Collection</a>
-            <a href="#about">The Artist</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#gallery">Collection</a>
+    <a href="#about">The Artist</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-    <!-- HERO -->
-    <header class="hero" id="home">
-        <div class="hero-text reveal">
-            <div class="eyebrow">Independent Artist · Chennai, India</div>
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-text reveal">
+    <div class="eyebrow">Independent Artist · Chennai, India</div>
 
-            <h1>Where art meets <em>emotion.</em></h1>
+    <h1>Where art meets <em>emotion.</em></h1>
 
-            <p class="hero-desc">
-                A personal collection of colours, forms and stories.
-                Each creation is a little piece of imagination brought to life.
-            </p>
+    <p class="hero-desc">
+      A personal collection of colours, forms and stories.
+      Each creation is a little piece of imagination brought to life.
+    </p>
 
-            <a href="#gallery" class="primary-btn">Explore the collection ↗</a>
-        </div>
+    <a href="#gallery" class="primary-btn">Explore the collection ↗</a>
+  </div>
 
-        <div class="hero-image reveal">
-            <img src="./img/finedartworks/hanuman.jpg" alt="Featured artwork">
-            <div class="image-caption">Featured artwork — 01</div>
-        </div>
-    </header>
+  <div class="hero-image reveal">
+    <img src="./img/artworks/hanuman.jpg" alt="Featured artwork">
+    <div class="image-caption">Featured artwork — 01</div>
+  </div>
+</header>
 
-    <div class="intro-strip">
-        <span>Original Creations</span>
-        <span>Made With Intention</span>
-        <span>Art & Expression</span>
-        <span>Est. 2026</span>
+<div class="intro-strip">
+  <span>Original Creations</span>
+  <span>Made With Intention</span>
+  <span>Art & Expression</span>
+  <span>Est. 2026</span>
+</div>
+
+<!-- COLLECTION -->
+<section class="section" id="gallery">
+  <div class="section-top reveal">
+    <div>
+      <div class="section-label">The collection / 001</div>
+      <h2 class="section-title">Selected Works</h2>
     </div>
 
-    <!-- COLLECTION -->
-    <section class="section" id="gallery">
-        <div class="section-top reveal">
-            <div>
-                <div class="section-label">The collection / 001</div>
-                <h2 class="section-title">Selected Works</h2>
-            </div>
+    <p class="section-note">
+      A curated selection of paintings and artistic explorations.
+      Each piece has its own character.
+    </p>
+  </div>
 
-            <p class="section-note">
-                A curated selection of paintings and artistic explorations.
-                Each piece has its own character.
-            </p>
+  <div class="filters reveal">
+    <button class="active" data-filter="all">All works</button>
+    <button data-filter="acrylic">Acrylic</button>
+    <button data-filter="watercolor">Watercolour</button>
+    <button data-filter="sketch">Sketches</button>
+  </div>
+
+  <div class="gallery">
+
+    <article class="art-card reveal" data-category="acrylic"
+      data-title="The First Light" data-medium="Acrylic on paper · 2026"
+      data-description="An original exploration of colour and emotion.">
+      <div class="art-image">
+        <img src="./img/artworks/Buddha.jpg" alt="The First Light" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>The First Light</h3>
+          <p>ACRYLIC ON PAPER · 2026</p>
         </div>
+        <span class="art-number">01</span>
+      </div>
+    </article>
 
-        <div class="filters reveal">
-            <button class="active" data-filter="all">All works</button>
-            <button data-filter="acrylic">Acrylic</button>
-            <button data-filter="watercolor">Watercolour</button>
-            <button data-filter="sketch">Sketches</button>
+    <article class="art-card reveal" data-category="acrylic"
+      data-title="Colour Stories" data-medium="Acrylic · 2026"
+      data-description="A study in colour, composition and expression.">
+      <div class="art-image">
+        <img src="./img/artworks/bharatham.jpg" alt="Colour Stories" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Colour Stories</h3>
+          <p>ACRYLIC · 2026</p>
         </div>
+        <span class="art-number">02</span>
+      </div>
+    </article>
 
-        <div class="gallery">
-
-            <article class="art-card reveal" data-category="acrylic" data-title="The First Light"
-                data-medium="Acrylic on paper · 2026" data-description="An original exploration of colour and emotion.">
-                <div class="art-image">
-                    <img src="./img/finedartworks/Buddha.jpg" alt="The First Light" loading="lazy">
-                </div>
-                <div class="art-meta">
-                    <div>
-                        <h3>The First Light</h3>
-                        <p>ACRYLIC ON PAPER · 2026</p>
-                    </div>
-                    <span class="art-number">01</span>
-                </div>
-            </article>
-
-            <article class="art-card reveal" data-category="acrylic" data-title="Colour Stories"
-                data-medium="Acrylic · 2026" data-description="A study in colour, composition and expression.">
-                <div class="art-image">
-                    <img src="./img/finedartworks/bharatham.jpg" alt="Colour Stories" loading="lazy">
-                </div>
-                <div class="art-meta">
-                    <div>
-                        <h3>Colour Stories</h3>
-                        <p>ACRYLIC · 2026</p>
-                    </div>
-                    <span class="art-number">02</span>
-                </div>
-            </article>
-
-            <article class="art-card reveal" data-category="watercolor" data-title="Soft Impressions"
-                data-medium="Watercolour · 2026" data-description="An expressive study of delicate tones.">
-                <div class="art-image">
-                    <img src="./img/finedartworks/festive.jpg" alt="Soft Impressions" loading="lazy">
-                </div>
-                <div class="art-meta">
-                    <div>
-                        <h3>Soft Impressions</h3>
-                        <p>WATERCOLOUR · 2026</p>
-                    </div>
-                    <span class="art-number">03</span>
-                </div>
-            </article>
-
-            <article class="art-card reveal" data-category="sketch" data-title="Quiet Details"
-                data-medium="Pencil on paper · 2026" data-description="A minimal study of form and detail.">
-                <div class="art-image">
-                    <img src="./img/finedartworks/eye.jpg" alt="Quiet Details" loading="lazy">
-                </div>
-                <div class="art-meta">
-                    <div>
-                        <h3>Quiet Details</h3>
-                        <p>PENCIL ON PAPER · 2026</p>
-                    </div>
-                    <span class="art-number">04</span>
-                </div>
-            </article>
-
-            <article class="art-card reveal" data-category="acrylic" data-title="Beyond the Canvas"
-                data-medium="Acrylic · 2026" data-description="A personal interpretation of imagination.">
-                <div class="art-image">
-                    <img src="./img/finedartworks/romcom.jpg" alt="Beyond the Canvas" loading="lazy">
-                </div>
-                <div class="art-meta">
-                    <div>
-                        <h3>Beyond the Canvas</h3>
-                        <p>ACRYLIC · 2026</p>
-                    </div>
-                    <span class="art-number">05</span>
-                </div>
-            </article>
-
-            <article class="art-card reveal" data-category="watercolor" data-title="A Gentle Moment"
-                data-medium="Watercolour · 2026" data-description="A quiet moment captured through colour.">
-                <div class="art-image">
-                    <img src="./img/finedartworks/krish_abstract.jpg" alt="A Gentle Moment" loading="lazy">
-                </div>
-                <div class="art-meta">
-                    <div>
-                        <h3>A Gentle Moment</h3>
-                        <p>WATERCOLOUR · 2026</p>
-                    </div>
-                    <span class="art-number">06</span>
-                </div>
-            </article>
-
+    <article class="art-card reveal" data-category="watercolor"
+      data-title="Soft Impressions" data-medium="Watercolour · 2026"
+      data-description="An expressive study of delicate tones.">
+      <div class="art-image">
+        <img src="./img/artworks/festive.jpg" alt="Soft Impressions" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Soft Impressions</h3>
+          <p>WATERCOLOUR · 2026</p>
         </div>
-    </section>
+        <span class="art-number">03</span>
+      </div>
+    </article>
 
-    <!-- ARTISTIC STATEMENT -->
-    <section class="statement reveal">
-        <p class="quote">
-            "I believe every brushstroke carries a feeling, and every canvas holds a story waiting to be
-            <em>discovered.</em>"
-        </p>
-        <p class="signature">— A note from the artist</p>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-        <div class="about-layout">
-            <div class="about-image reveal">
-                <img src="./img/finedartworks/girl.jpg" alt="Artist and creative workspace" loading="lazy">
-            </div>
-
-            <div class="about-copy reveal">
-                <div class="section-label">Behind the canvas</div>
-                <h2>A little about the artist.</h2>
-
-                <p>
-                    Hello, I'm Ishu — an artist who finds joy in exploring
-                    colours, textures and the beauty of everyday moments.
-                </p>
-
-                <p>
-                    Art gives me a space to slow down, experiment and express
-                    what words sometimes cannot. Every piece is a reflection
-                    of curiosity, creativity and a little part of me.
-                </p>
-
-                <p>
-                    Thank you for stepping into my creative world.
-                </p>
-            </div>
+    <article class="art-card reveal" data-category="sketch"
+      data-title="Quiet Details" data-medium="Pencil on paper · 2026"
+      data-description="A minimal study of form and detail.">
+      <div class="art-image">
+        <img src="./img/artworks/eye.jpg" alt="Quiet Details" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Quiet Details</h3>
+          <p>PENCIL ON PAPER · 2026</p>
         </div>
-    </section>
+        <span class="art-number">04</span>
+      </div>
+    </article>
 
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-        <div class="section-label">Let's connect</div>
-        <h2>Art is better<br>when it is shared.</h2>
-        <p>
-            For artwork enquiries, collaborations or simply to say hello,
-            I'd love to hear from you.
-        </p>
-
-        <a class="contact-link" href="https://www.instagram.com/art_ee_factory/" target="_blank"
-            rel="noopener noreferrer">
-            Connect on Instagram ↗
-        </a>
-    </section>
-
-    <footer>
-        <span>© 2026 PADMA — THE ART ATELIER</span>
-        <span>CREATED WITH LOVE & CREATIVITY</span>
-    </footer>
-
-    <!-- ARTWORK PREVIEW -->
-    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Artwork details">
-        <button class="close" id="closeModal" aria-label="Close">×</button>
-        <div class="modal-inner">
-            <img id="modalImg" src="" alt="Selected artwork">
-            <h3 id="modalTitle"></h3>
-            <p id="modalMedium"></p>
-            <p id="modalDescription"></p>
+    <article class="art-card reveal" data-category="acrylic"
+      data-title="Beyond the Canvas" data-medium="Acrylic · 2026"
+      data-description="A personal interpretation of imagination.">
+      <div class="art-image">
+        <img src="./img/artworks/romcom.jpg" alt="Beyond the Canvas" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Beyond the Canvas</h3>
+          <p>ACRYLIC · 2026</p>
         </div>
+        <span class="art-number">05</span>
+      </div>
+    </article>
+
+    <article class="art-card reveal" data-category="watercolor"
+      data-title="A Gentle Moment" data-medium="Watercolour · 2026"
+      data-description="A quiet moment captured through colour.">
+      <div class="art-image">
+        <img src="./img/artworks/krish_abstract.jpg" alt="A Gentle Moment" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>A Gentle Moment</h3>
+          <p>WATERCOLOUR · 2026</p>
+        </div>
+        <span class="art-number">06</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ARTISTIC STATEMENT -->
+<section class="statement reveal">
+  <p class="quote">
+    "I believe every brushstroke carries a feeling, and every canvas holds a story waiting to be <em>discovered.</em>"
+  </p>
+  <p class="signature">— A note from the artist</p>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-layout">
+    <div class="about-image reveal">
+      <img src="./img/artworks/girl.jpg" alt="Artist and creative workspace" loading="lazy">
     </div>
 
-    <script>
-        // Mobile navigation
-        const menuBtn = document.getElementById('menuBtn');
-        const navLinks = document.getElementById('navLinks');
+    <div class="about-copy reveal">
+      <div class="section-label">Behind the canvas</div>
+      <h2>A little about the artist.</h2>
 
-        menuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-            menuBtn.textContent = navLinks.classList.contains('open') ? '×' : '☰';
-        });
+      <p>
+        Hello, I'm Ishu — an artist who finds joy in exploring
+        colours, textures and the beauty of everyday moments.
+      </p>
 
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-                menuBtn.textContent = '☰';
-            });
-        });
+      <p>
+        Art gives me a space to slow down, experiment and express
+        what words sometimes cannot. Every piece is a reflection
+        of curiosity, creativity and a little part of me.
+      </p>
 
-        // Artwork filters
-        const filters = document.querySelectorAll('.filters button');
-        const cards = document.querySelectorAll('.art-card');
+      <p>
+        Thank you for stepping into my creative world.
+      </p>
+    </div>
+  </div>
+</section>
 
-        filters.forEach(button => {
-            button.addEventListener('click', () => {
-                filters.forEach(item => item.classList.remove('active'));
-                button.classList.add('active');
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Let's connect</div>
+  <h2>Art is better<br>when it is shared.</h2>
+  <p>
+    For artwork enquiries, collaborations or simply to say hello,
+    I'd love to hear from you.
+  </p>
 
-                const category = button.dataset.filter;
+  <a class="contact-link"
+    href="https://www.instagram.com/art_ee_factory/"
+    target="_blank" rel="noopener noreferrer">
+    Connect on Instagram ↗
+  </a>
+</section>
 
-                cards.forEach(card => {
-                    card.hidden = category !== 'all' &&
-                        card.dataset.category !== category;
-                });
-            });
-        });
+<footer>
+  <span>© 2026 PADMA — THE ART ATELIER</span>
+  <span>CREATED WITH LOVE & CREATIVITY</span>
+</footer>
 
-        // Artwork popup
-        const modal = document.getElementById('modal');
+<!-- ARTWORK PREVIEW -->
+<div class="modal" id="modal" role="dialog"
+  aria-modal="true" aria-label="Artwork details">
+  <button class="close" id="closeModal" aria-label="Close">×</button>
+  <div class="modal-inner">
+    <img id="modalImg" src="" alt="Selected artwork">
+    <h3 id="modalTitle"></h3>
+    <p id="modalMedium"></p>
+    <p id="modalDescription"></p>
+  </div>
+</div>
 
-        cards.forEach(card => {
-            card.addEventListener('click', () => {
-                document.getElementById('modalImg').src =
-                    card.querySelector('img').src;
+<script>
+// Mobile navigation
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
 
-                document.getElementById('modalTitle').textContent =
-                    card.dataset.title;
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  menuBtn.textContent = navLinks.classList.contains('open') ? '×' : '☰';
+});
 
-                document.getElementById('modalMedium').textContent =
-                    card.dataset.medium;
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.textContent = '☰';
+  });
+});
 
-                document.getElementById('modalDescription').textContent =
-                    card.dataset.description;
+// Artwork filters
+const filters = document.querySelectorAll('.filters button');
+const cards = document.querySelectorAll('.art-card');
 
-                modal.style.display = 'flex';
-                document.getElementById('closeModal').focus();
-            });
-        });
+filters.forEach(button => {
+  button.addEventListener('click', () => {
+    filters.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
 
-        function closeModal() {
-            modal.style.display = 'none';
-        }
+    const category = button.dataset.filter;
 
-        document.getElementById('closeModal')
-            .addEventListener('click', closeModal);
+    cards.forEach(card => {
+      card.hidden = category !== 'all' &&
+        card.dataset.category !== category;
+    });
+  });
+});
 
-        modal.addEventListener('click', event => {
-            if (event.target === modal) closeModal();
-        });
+// Artwork popup
+const modal = document.getElementById('modal');
 
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') closeModal();
-        });
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    document.getElementById('modalImg').src =
+      card.querySelector('img').src;
 
-        // Scroll reveal
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
+    document.getElementById('modalTitle').textContent =
+      card.dataset.title;
 
-        document.querySelectorAll('.reveal').forEach(element => {
-            observer.observe(element);
-        });
-    </script>
+    document.getElementById('modalMedium').textContent =
+      card.dataset.medium;
+
+    document.getElementById('modalDescription').textContent =
+      card.dataset.description;
+
+    modal.style.display = 'flex';
+    document.getElementById('closeModal').focus();
+  });
+});
+
+function closeModal() {
+  modal.style.display = 'none';
+}
+
+document.getElementById('closeModal')
+  .addEventListener('click', closeModal);
+
+modal.addEventListener('click', event => {
+  if (event.target === modal) closeModal();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeModal();
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
 
 </body>
-
 </html>
