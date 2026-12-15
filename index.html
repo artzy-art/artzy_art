@@ -585,6 +585,86 @@ footer {
   }
 }
 
+
+/* SHOP — styled to match the existing editorial art direction */
+.art-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 13px;
+  color: var(--ink);
+  font: 500 15px var(--serif);
+}
+
+.art-price span {
+  color: var(--muted);
+  font: 9px var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.shop-section { background: var(--white); }
+.shop-intro {
+  max-width: 680px;
+  margin: -15px 0 42px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+.shipping-note {
+  margin-top: 8px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: .4px;
+}
+.custom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.custom-card {
+  background: var(--white);
+  padding: 34px;
+  min-height: 255px;
+}
+.custom-number {
+  color: var(--gold);
+  font: 18px var(--serif);
+}
+.custom-card h3 {
+  margin-top: 20px;
+  font: 500 30px var(--serif);
+}
+.custom-card p {
+  min-height: 48px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.custom-card .art-price { margin-top: 14px; }
+.custom-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--ink);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.custom-link:hover { color: var(--gold); }
+
+@media(max-width: 760px) {
+  .custom-grid { grid-template-columns: 1fr; }
+  .custom-card { padding: 27px; }
+  .shop-intro { margin-top: 0; }
+}
+
 </style>
 </head>
 
@@ -598,6 +678,7 @@ footer {
   <div class="nav-links" id="navLinks">
     <a href="#home">Home</a>
     <a href="#gallery">Collection</a>
+    <a href="#shop">Shop</a>
     <a href="#about">The Artist</a>
     <a href="#contact">Contact</a>
   </div>
@@ -650,6 +731,7 @@ footer {
     <button data-filter="acrylic">Acrylic</button>
     <button data-filter="watercolor">Watercolour</button>
     <button data-filter="sketch">Sketches</button>
+    <button data-filter="artwork">More artworks</button>
   </div>
 
   <div class="gallery">
@@ -667,6 +749,23 @@ footer {
         </div>
         <span class="art-number">01</span>
       </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+        <article class="art-card reveal" data-category="acrylic"
+      data-title="Colour Stories" data-medium="Acrylic · 2026"
+      data-description="A study in colour, composition and expression.">
+      <div class="art-image">
+        <img src="./img/artworks/modern.jpeg" alt="Colour Stories" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Colour Stories</h3>
+          <p>ACRYLIC · 2026</p>
+        </div>
+        <span class="art-number">02</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
     </article>
 
     <article class="art-card reveal" data-category="acrylic"
@@ -682,6 +781,7 @@ footer {
         </div>
         <span class="art-number">02</span>
       </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
     </article>
 
     <article class="art-card reveal" data-category="watercolor"
@@ -697,6 +797,7 @@ footer {
         </div>
         <span class="art-number">03</span>
       </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
     </article>
 
     <article class="art-card reveal" data-category="sketch"
@@ -712,6 +813,7 @@ footer {
         </div>
         <span class="art-number">04</span>
       </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
     </article>
 
     <article class="art-card reveal" data-category="acrylic"
@@ -727,6 +829,7 @@ footer {
         </div>
         <span class="art-number">05</span>
       </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
     </article>
 
     <article class="art-card reveal" data-category="watercolor"
@@ -742,8 +845,204 @@ footer {
         </div>
         <span class="art-number">06</span>
       </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
     </article>
 
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Windows to the Soul" data-medium="Original artwork · Details on request"
+      data-description="Pencil study of an expressive eye.">
+      <div class="art-image">
+        <img src="./img/artworks/girl.jpg" alt="Windows to the Soul" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Windows to the Soul</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">07</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Braided Reverie" data-medium="Original artwork · Details on request"
+      data-description="A detailed pencil portrait.">
+      <div class="art-image">
+        <img src="./img/artworks/girl_pencil.jpeg" alt="Braided Reverie" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Braided Reverie</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">10</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Melody of Tradition" data-medium="Original artwork · Details on request"
+      data-description="A colourful scene of traditional musicians.">
+      <div class="art-image">
+        <img src="./img/artworks/festive.jpg" alt="Melody of Tradition" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Melody of Tradition</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">11</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Under the Evening Glow" data-medium="Original artwork · Details on request"
+      data-description="A warm night scene beneath a street lamp.">
+      <div class="art-image">
+        <img src="./img/artworks/lamp.jpg" alt="Under the Evening Glow" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Under the Evening Glow</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">12</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Where the Sky Meets Stillness" data-medium="Original artwork · Details on request"
+      data-description="A tranquil sunset landscape.">
+      <div class="art-image">
+        <img src="./img/artworks/boat.jpg" alt="Where the Sky Meets Stillness" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Where the Sky Meets Stillness</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">13</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Love in a Single Line" data-medium="Original artwork · Details on request"
+      data-description="A continuous-line romantic composition.">
+      <div class="art-image">
+        <img src="./img/artworks/single_line.jpeg" alt="Love in a Single Line" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Love in a Single Line</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">19</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Little Worlds of Colour" data-medium="Original artwork · Details on request"
+      data-description="A playful collection of miniature art studies.">
+      <div class="art-image">
+        <img src="./img/artworks/miniature.jpeg" alt="Little Worlds of Colour" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Little Worlds of Colour</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">22</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Garden of Blue" data-medium="Original artwork · Details on request"
+      data-description="A vivid blue-green floral composition.">
+      <div class="art-image">
+        <img src="./img/artworks/lotus.jpeg" alt="Garden of Blue" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Garden of Blue</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">23</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Elegance in Detail" data-medium="Original artwork · Details on request"
+      data-description="A delicate pencil study of hair and jewellery.">
+      <div class="art-image">
+        <img src="./img/artworks/krishna_bw.jpeg" alt="Elegance in Detail" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Elegance in Detail</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">24</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- SHOP & CUSTOM ORDERS -->
+<section class="section shop-section" id="shop">
+  <div class="section-top reveal">
+    <div>
+      <div class="section-label">The shop / 002</div>
+      <h2 class="section-title">Made for you.</h2>
+    </div>
+    <p class="section-note">
+      Discover an original piece or request something created especially for you.
+      All prices are shared in Indian Rupees (INR).
+    </p>
+  </div>
+
+  <div class="shop-intro reveal">
+    <p>Every artwork is made with care. Tell me what you have in mind and I’ll share a quote based on the design, size and materials.</p>
+    <p class="shipping-note">Shipping charges are extra and will be confirmed with your order.</p>
+  </div>
+
+  <div class="custom-grid">
+    <article class="custom-card reveal">
+      <span class="custom-number">01</span>
+      <h3>Portraits</h3>
+      <p>Personalised portraits created from your favourite photographs.</p>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+      <a class="custom-link" href="https://www.instagram.com/art_ee_factory/" target="_blank" rel="noopener noreferrer">Enquire on Instagram ↗</a>
+    </article>
+    <article class="custom-card reveal">
+      <span class="custom-number">02</span>
+      <h3>Bookmarks</h3>
+      <p>Handcrafted artistic bookmarks for readers and thoughtful gifting.</p>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+      <a class="custom-link" href="https://www.instagram.com/art_ee_factory/" target="_blank" rel="noopener noreferrer">Enquire on Instagram ↗</a>
+    </article>
+    <article class="custom-card reveal">
+      <span class="custom-number">03</span>
+      <h3>Personalised gifts</h3>
+      <p>One-of-a-kind keepsakes made for celebrations and special moments.</p>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+      <a class="custom-link" href="https://www.instagram.com/art_ee_factory/" target="_blank" rel="noopener noreferrer">Enquire on Instagram ↗</a>
+    </article>
+    <article class="custom-card reveal">
+      <span class="custom-number">04</span>
+      <h3>Custom paintings</h3>
+      <p>Original paintings tailored to your preferred theme, size and colours.</p>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+      <a class="custom-link" href="https://www.instagram.com/art_ee_factory/" target="_blank" rel="noopener noreferrer">Enquire on Instagram ↗</a>
+    </article>
   </div>
 </section>
 
