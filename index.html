@@ -739,6 +739,85 @@ footer {
   .art-meta h3 { font-size: 16px; }
 }
 
+
+/* INSTAGRAM ORDER + CART */
+.order-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.order-actions button,.cart-fab,.cart-panel button{font:500 10px var(--sans);letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.add-cart-btn{background:transparent;border:1px solid var(--gold);color:var(--ink);padding:11px 13px}
+.buy-now-btn{background:var(--ink);border:1px solid var(--ink);color:var(--white);padding:11px 15px}
+.add-cart-btn:hover{background:#eee7da}.buy-now-btn:hover{background:var(--gold);border-color:var(--gold)}
+.cart-fab{position:fixed;right:24px;bottom:24px;z-index:30;background:var(--ink);color:white;border:0;padding:15px 20px;box-shadow:0 8px 28px #0002;border-radius:2px}
+.cart-fab span{display:inline-flex;align-items:center;justify-content:center;margin-left:8px;background:var(--gold);color:white;border-radius:50%;width:22px;height:22px;font-size:10px}
+.cart-backdrop{display:none;position:fixed;inset:0;background:#17151199;z-index:39}
+.cart-backdrop.open{display:block}
+.cart-panel{position:fixed;z-index:40;right:0;top:0;height:100dvh;width:min(470px,100%);background:var(--paper);padding:30px;overflow:auto;transform:translateX(105%);transition:transform .28s ease;box-shadow:-12px 0 40px #0001}
+.cart-panel.open{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
+.cart-head h2{font:500 34px var(--serif)}.cart-close{background:none;border:0;font-size:28px;color:var(--ink)}
+.cart-empty{color:var(--muted);font-size:13px;line-height:1.8;padding:25px 0}
+.cart-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.cart-row h3{font:500 20px var(--serif)}.cart-row p{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.6}
+.cart-qty{display:flex;align-items:center;gap:8px;margin-top:10px}.cart-qty button,.remove-item{background:transparent;border:1px solid var(--line);padding:5px 9px;color:var(--ink)}.remove-item{align-self:start;color:#8a5146}
+.cart-summary{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.8}
+.cart-summary strong{color:var(--ink)}.cart-order-message{width:100%;min-height:150px;margin:15px 0;padding:12px;border:1px solid var(--line);background:var(--white);font:12px/1.7 var(--sans);color:var(--ink);resize:vertical}
+.cart-panel .cart-primary{width:100%;background:var(--ink);color:white;border:0;padding:15px;margin-top:9px}
+.cart-panel .cart-secondary{width:100%;background:transparent;color:var(--ink);border:1px solid var(--gold);padding:14px;margin-top:9px}
+.cart-hint{font-size:10px;color:var(--muted);line-height:1.7;margin-top:12px}
+@media(max-width:600px){.order-actions button{flex:1;padding:12px 8px;font-size:9px}.cart-fab{right:14px;bottom:14px}.cart-panel{padding:22px}}
+
+
+
+/* FINAL GALLERY POLISH — balanced cards without cropping original artwork */
+.gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 38px 22px;
+}
+.gallery .art-card { min-width: 0; }
+.gallery .art-image {
+  height: clamp(250px, 28vw, 370px);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #eee9e1;
+}
+.gallery .art-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.gallery .art-meta {
+  min-height: 78px;
+  align-items: flex-start;
+}
+.gallery .art-meta h3 { line-height: 1.2; }
+
+@media (max-width: 760px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+  .gallery .art-card { grid-column: auto; }
+  .gallery .art-image {
+    height: clamp(185px, 43vw, 270px);
+    padding: 8px;
+  }
+  .gallery .art-meta { min-height: 70px; padding-top: 12px; }
+  .gallery .art-meta h3 { font-size: 18px; }
+  .gallery .art-meta p { font-size: 9px; }
+}
+
+@media (max-width: 380px) {
+  .gallery { gap: 24px 10px; }
+  .gallery .art-image { height: 175px; padding: 6px; }
+  .gallery .art-meta h3 { font-size: 16px; }
+  .order-actions { gap: 6px; }
+  .order-actions button { font-size: 8px; letter-spacing: .6px; }
+}
+
 </style>
 </head>
 
@@ -774,7 +853,7 @@ footer {
   </div>
 
   <div class="hero-image reveal">
-    <img src="./img/artworks/hanuman.jpg" alt="Featured artwork">
+    <img src="./img/artworks/modern.jpeg" alt="Featured artwork">
     <div class="image-caption">Featured artwork — 01</div>
   </div>
 </header>
@@ -814,7 +893,7 @@ footer {
       data-title="The First Light" data-medium="Acrylic on paper · 2026"
       data-description="An original exploration of colour and emotion.">
       <div class="art-image">
-        <img src="./img/artworks/Buddha.jpg" alt="The First Light" loading="lazy">
+        <img src="./img/artworks/Budha.png" alt="The First Light" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -830,7 +909,7 @@ footer {
       data-title="Colour Stories" data-medium="Acrylic · 2026"
       data-description="A study in colour, composition and expression.">
       <div class="art-image">
-        <img src="./img/artworks/bharatham.jpg" alt="Colour Stories" loading="lazy">
+        <img src="./img/artworks/bharatham.png" alt="Colour Stories" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -842,27 +921,11 @@ footer {
       <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
     </article>
 
-    <article class="art-card reveal" data-category="watercolor"
-      data-title="Soft Impressions" data-medium="Watercolour · 2026"
-      data-description="An expressive study of delicate tones.">
-      <div class="art-image">
-        <img src="./img/artworks/festive.jpg" alt="Soft Impressions" loading="lazy">
-      </div>
-      <div class="art-meta">
-        <div>
-          <h3>Soft Impressions</h3>
-          <p>WATERCOLOUR · 2026</p>
-        </div>
-        <span class="art-number">03</span>
-      </div>
-      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
-    </article>
-
     <article class="art-card reveal" data-category="sketch"
       data-title="Quiet Details" data-medium="Pencil on paper · 2026"
       data-description="A minimal study of form and detail.">
       <div class="art-image">
-        <img src="./img/artworks/eye.jpg" alt="Quiet Details" loading="lazy">
+        <img src="./img/artworks/anime.jpg" alt="Quiet Details" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -874,27 +937,11 @@ footer {
       <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
     </article>
 
-    <article class="art-card reveal" data-category="acrylic"
-      data-title="Beyond the Canvas" data-medium="Acrylic · 2026"
-      data-description="A personal interpretation of imagination.">
-      <div class="art-image">
-        <img src="./img/artworks/romcom.jpg" alt="Beyond the Canvas" loading="lazy">
-      </div>
-      <div class="art-meta">
-        <div>
-          <h3>Beyond the Canvas</h3>
-          <p>ACRYLIC · 2026</p>
-        </div>
-        <span class="art-number">05</span>
-      </div>
-      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
-    </article>
-
     <article class="art-card reveal" data-category="watercolor"
       data-title="A Gentle Moment" data-medium="Watercolour · 2026"
       data-description="A quiet moment captured through colour.">
       <div class="art-image">
-        <img src="./img/artworks/krish_abstract.jpg" alt="A Gentle Moment" loading="lazy">
+        <img src="./img/artworks/krish_abstract.png" alt="A Gentle Moment" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -907,10 +954,10 @@ footer {
     </article>
 
     <article class="art-card reveal" data-category="artwork"
-      data-title="Windows to the Soul" data-medium="Original artwork · Details on request"
+      data-title="Windows to the Soul" data-medium="Pencil on paper · Details on request"
       data-description="Pencil study of an expressive eye.">
       <div class="art-image">
-        <img src="./img/artworks/windows-to-the-soul.webp" alt="Windows to the Soul" loading="lazy">
+        <img src="./img/artworks/eye.png" alt="Windows to the Soul" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -923,10 +970,10 @@ footer {
     </article>
 
     <article class="art-card reveal" data-category="artwork"
-      data-title="Rhythm in Motion" data-medium="Original artwork · Details on request"
+      data-title="Rhythm in Motion" data-medium="Acrylic on canvas · Details on request"
       data-description="A graceful study of classical dance.">
       <div class="art-image">
-        <img src="./img/artworks/rhythm-in-motion.webp" alt="Rhythm in Motion" loading="lazy">
+        <img src="./img/artworks/bharatham.png" alt="Rhythm in Motion" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -939,10 +986,10 @@ footer {
     </article>
 
     <article class="art-card reveal" data-category="artwork"
-      data-title="Crimson Grace" data-medium="Original artwork · Details on request"
+      data-title="Crimson Grace" data-medium="Acrylic on Paper · Details on request"
       data-description="A contemporary portrait in red.">
       <div class="art-image">
-        <img src="./img/artworks/crimson-grace.webp" alt="Crimson Grace" loading="lazy">
+        <img src="./img/artworks/girl_red.png" alt="Crimson Grace" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -955,10 +1002,10 @@ footer {
     </article>
 
     <article class="art-card reveal" data-category="artwork"
-      data-title="Braided Reverie" data-medium="Original artwork · Details on request"
+      data-title="Braided Reverie" data-medium="Pencil on paper · Details on request"
       data-description="A detailed pencil portrait.">
       <div class="art-image">
-        <img src="./img/artworks/braided-reverie.webp" alt="Braided Reverie" loading="lazy">
+        <img src="./img/artworks/girl_pencil.jpg" alt="Braided Reverie" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -971,10 +1018,10 @@ footer {
     </article>
 
     <article class="art-card reveal" data-category="artwork"
-      data-title="Melody of Tradition" data-medium="Original artwork · Details on request"
+      data-title="Melody of Tradition" data-medium="Watercolour on paper · Details on request"
       data-description="A colourful scene of traditional musicians.">
       <div class="art-image">
-        <img src="./img/artworks/melody-of-tradition.webp" alt="Melody of Tradition" loading="lazy">
+        <img src="./img/artworks/festive.jpg alt="Melody of Tradition" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -990,7 +1037,7 @@ footer {
       data-title="Under the Evening Glow" data-medium="Original artwork · Details on request"
       data-description="A warm night scene beneath a street lamp.">
       <div class="art-image">
-        <img src="./img/artworks/under-the-evening-glow.webp" alt="Under the Evening Glow" loading="lazy">
+        <img src="./img/artworks/lamp.jpg" alt="Under the Evening Glow" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1006,7 +1053,7 @@ footer {
       data-title="Where the Sky Meets Stillness" data-medium="Original artwork · Details on request"
       data-description="A tranquil sunset landscape.">
       <div class="art-image">
-        <img src="./img/artworks/where-sky-meets-stillness.webp" alt="Where the Sky Meets Stillness" loading="lazy">
+        <img src="./img/artworks/boat.jpg" alt="Where the Sky Meets Stillness" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1022,7 +1069,7 @@ footer {
       data-title="A Quiet Conversation" data-medium="Original artwork · Details on request"
       data-description="Two figures sharing a tender moment.">
       <div class="art-image">
-        <img src="./img/artworks/a-quiet-conversation.webp" alt="A Quiet Conversation" loading="lazy">
+        <img src="./img/artworks/romcom.png" alt="A Quiet Conversation" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1038,7 +1085,7 @@ footer {
       data-title="Blue Serenity" data-medium="Original artwork · Details on request"
       data-description="A serene Buddha portrait in blue.">
       <div class="art-image">
-        <img src="./img/artworks/blue-serenity.webp" alt="Blue Serenity" loading="lazy">
+        <img src="./img/artworks/Budha.png" alt="Blue Serenity" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1054,7 +1101,7 @@ footer {
       data-title="The Spirit of Strength" data-medium="Original artwork · Details on request"
       data-description="A bold, expressive portrait of Hanuman.">
       <div class="art-image">
-        <img src="./img/artworks/spirit-of-strength.webp" alt="The Spirit of Strength" loading="lazy">
+        <img src="./img/artworks/hanuman.png" alt="The Spirit of Strength" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1070,7 +1117,7 @@ footer {
       data-title="Flute of the Forest" data-medium="Original artwork · Details on request"
       data-description="A colourful depiction of Krishna with his flute.">
       <div class="art-image">
-        <img src="./img/artworks/flute-of-the-forest.webp" alt="Flute of the Forest" loading="lazy">
+        <img src="./img/artworks/krish_abstract.png" alt="Flute of the Forest" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1086,7 +1133,7 @@ footer {
       data-title="A Story in Two Colours" data-medium="Original artwork · Details on request"
       data-description="A folk-inspired portrait of Radha and Krishna.">
       <div class="art-image">
-        <img src="./img/artworks/a-story-in-two-colours.webp" alt="A Story in Two Colours" loading="lazy">
+        <img src="./img/artworks/radha_krish.png" alt="A Story in Two Colours" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1102,7 +1149,7 @@ footer {
       data-title="Love in a Single Line" data-medium="Original artwork · Details on request"
       data-description="A continuous-line romantic composition.">
       <div class="art-image">
-        <img src="./img/artworks/love-in-a-single-line.webp" alt="Love in a Single Line" loading="lazy">
+        <img src="./img/artworks/single_line.png" alt="Love in a Single Line" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1116,9 +1163,9 @@ footer {
 
     <article class="art-card reveal" data-category="artwork"
       data-title="The Calm Within" data-medium="Original artwork · Details on request"
-      data-description="A detailed graphite portrait of Buddha.">
+      data-description="A detailed graphite portrait of Krishna.">
       <div class="art-image">
-        <img src="./img/artworks/the-calm-within.webp" alt="The Calm Within" loading="lazy">
+        <img src="./img/artworks/krish_pencil.png" alt="The Calm Within" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1134,7 +1181,7 @@ footer {
       data-title="Geometric Muse" data-medium="Original artwork · Details on request"
       data-description="A bold geometric interpretation of a woman.">
       <div class="art-image">
-        <img src="./img/artworks/geometric-muse.webp" alt="Geometric Muse" loading="lazy">
+        <img src="./img/artworks/modern.jpeg" alt="Geometric Muse" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1150,7 +1197,7 @@ footer {
       data-title="Little Worlds of Colour" data-medium="Original artwork · Details on request"
       data-description="A playful collection of miniature art studies.">
       <div class="art-image">
-        <img src="./img/artworks/little-worlds-of-colour.webp" alt="Little Worlds of Colour" loading="lazy">
+        <img src="./img/artworks/mini.jpeg" alt="Little Worlds of Colour" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1166,7 +1213,7 @@ footer {
       data-title="Garden of Blue" data-medium="Original artwork · Details on request"
       data-description="A vivid blue-green floral composition.">
       <div class="art-image">
-        <img src="./img/artworks/garden-of-blue.webp" alt="Garden of Blue" loading="lazy">
+        <img src="./img/artworks/lotus.jpeg" alt="Garden of Blue" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1182,7 +1229,7 @@ footer {
       data-title="Elegance in Detail" data-medium="Original artwork · Details on request"
       data-description="A delicate pencil study of hair and jewellery.">
       <div class="art-image">
-        <img src="./img/artworks/elegance-in-detail.webp" alt="Elegance in Detail" loading="lazy">
+        <img src="./img/artworks/girl_pencil.jpg" alt="Elegance in Detail" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -1260,7 +1307,7 @@ footer {
 <section class="section" id="about">
   <div class="about-layout">
     <div class="about-image reveal">
-      <img src="./img/artworks/girl.jpg" alt="Artist and creative workspace" loading="lazy">
+      <img src="./img/artworks/logo.jpeg" alt="Artist and creative workspace" loading="lazy">
     </div>
 
     <div class="about-copy reveal">
@@ -1318,6 +1365,21 @@ footer {
   </div>
 </div>
 
+
+<button class="cart-fab" id="openCart" type="button">Your cart <span id="cartCount">0</span></button>
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-head"><h2>Your selection</h2><button class="cart-close" id="closeCart" aria-label="Close cart">×</button></div>
+  <div id="cartItems"></div>
+  <div id="cartCheckout" hidden>
+    <div class="cart-summary"><strong>Order enquiry</strong><br>Prices are confirmed by the artist. Shipping is extra and will be confirmed with you on Instagram.</div>
+    <textarea class="cart-order-message" id="cartOrderMessage" readonly aria-label="Your Instagram order message"></textarea>
+    <button class="cart-primary" id="copyAndOpenInstagram" type="button">Copy order & open Instagram chat ↗</button>
+    <button class="cart-secondary" id="copyOrderOnly" type="button">Copy order message</button>
+    <p class="cart-hint">Instagram does not allow websites to send a DM automatically. Your order message will be copied; paste it into the chat and tap Send.</p>
+  </div>
+</aside>
+
 <script>
 // Mobile navigation
 const menuBtn = document.getElementById('menuBtn');
@@ -1338,6 +1400,94 @@ navLinks.querySelectorAll('a').forEach(link => {
 // Artwork filters
 const filters = document.querySelectorAll('.filters button');
 const cards = document.querySelectorAll('.art-card');
+
+const INSTAGRAM_CHAT_URL = 'https://ig.me/m/art_ee_factory';
+const cart = new Map();
+const cartPanel = document.getElementById('cartPanel');
+const cartBackdrop = document.getElementById('cartBackdrop');
+const cartItemsEl = document.getElementById('cartItems');
+const cartCountEl = document.getElementById('cartCount');
+const cartCheckout = document.getElementById('cartCheckout');
+const cartMessageEl = document.getElementById('cartOrderMessage');
+
+function productFromCard(card) {
+  return {
+    title: card.dataset.title || card.querySelector('h3')?.textContent.trim() || 'Artwork',
+    medium: card.dataset.medium || 'Original artwork',
+    image: card.querySelector('img')?.getAttribute('src') || '',
+    price: card.querySelector('.art-price')?.childNodes[0]?.textContent.trim() || 'Price on request'
+  };
+}
+function makeOrderMessage(items) {
+  const lines = items.map((item, i) => `${i+1}. ${item.title}\n   Medium/details: ${item.medium}\n   Price: ${item.price}\n   Quantity: ${item.quantity}`);
+  return `Hello Ishu! I would like to place an order from Ishu Art Works.\n\n${lines.join('\n\n')}\n\nPlease confirm availability, final price and shipping charges.\n\nName:\nDelivery location:\nContact number:`;
+}
+function openCart() {
+  renderCart(); cartPanel.classList.add('open'); cartBackdrop.classList.add('open');
+  cartPanel.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+}
+function closeCart() {
+  cartPanel.classList.remove('open'); cartBackdrop.classList.remove('open');
+  cartPanel.setAttribute('aria-hidden','true'); document.body.style.overflow='';
+}
+function addToCart(product) {
+  const existing=cart.get(product.title);
+  if(existing) existing.quantity += 1;
+  else cart.set(product.title,{...product,quantity:1});
+  renderCart();
+}
+function renderCart() {
+  const items=[...cart.values()];
+  const count=items.reduce((n,item)=>n+item.quantity,0);
+  cartCountEl.textContent=count;
+  if(!items.length){cartItemsEl.innerHTML='<p class="cart-empty">Your cart is waiting for a little creativity. Add an artwork to begin.</p>';cartCheckout.hidden=true;return;}
+  cartItemsEl.innerHTML=items.map(item=>`<div class="cart-row"><div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.medium)}<br>${escapeHtml(item.price)} · Shipping extra</p><div class="cart-qty"><button type="button" data-cart-action="minus" data-title="${escapeHtml(item.title)}" aria-label="Decrease quantity">−</button><span>${item.quantity}</span><button type="button" data-cart-action="plus" data-title="${escapeHtml(item.title)}" aria-label="Increase quantity">+</button></div></div><button class="remove-item" type="button" data-cart-action="remove" data-title="${escapeHtml(item.title)}">Remove</button></div>`).join('');
+  cartCheckout.hidden=false; cartMessageEl.value=makeOrderMessage(items);
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+async function copyOrderMessage(message){
+  try { await navigator.clipboard.writeText(message); return true; }
+  catch(e) { cartMessageEl.value=message; cartMessageEl.focus(); cartMessageEl.select(); try{return document.execCommand('copy');}catch(_){return false;} }
+}
+function startInstagramOrder(message){
+  // Open the chat synchronously so browser popup blockers are less likely to block it.
+  window.open(INSTAGRAM_CHAT_URL,'_blank','noopener,noreferrer');
+  copyOrderMessage(message).then(ok=>{
+    if(ok) alert('Your order message has been copied. Paste it into the Instagram chat and tap Send.');
+    else { openCart(); alert('Please copy the order message shown in the cart, then paste it into Instagram.'); }
+  });
+}
+
+cards.forEach(card=>{
+  const actions=document.createElement('div'); actions.className='order-actions';
+  actions.innerHTML='<button class="add-cart-btn" type="button">Add to Cart</button><button class="buy-now-btn" type="button">Buy Now ↗</button>';
+  card.appendChild(actions);
+  actions.querySelector('.add-cart-btn').addEventListener('click',event=>{
+    event.stopPropagation(); addToCart(productFromCard(card));
+    const button=event.currentTarget; const old=button.textContent; button.textContent='Added ✓'; setTimeout(()=>button.textContent=old,1300);
+  });
+  actions.querySelector('.buy-now-btn').addEventListener('click',event=>{
+    event.stopPropagation(); const product={...productFromCard(card),quantity:1};
+    startInstagramOrder(makeOrderMessage([product]));
+  });
+});
+
+document.getElementById('openCart').addEventListener('click',openCart);
+document.getElementById('closeCart').addEventListener('click',closeCart);
+cartBackdrop.addEventListener('click',closeCart);
+cartItemsEl.addEventListener('click',event=>{
+  const button=event.target.closest('[data-cart-action]'); if(!button)return;
+  const title=button.dataset.title; const item=cart.get(title); if(!item)return;
+  if(button.dataset.cartAction==='plus')item.quantity++;
+  if(button.dataset.cartAction==='minus')item.quantity--;
+  if(button.dataset.cartAction==='remove'||item.quantity<=0)cart.delete(title);
+  renderCart();
+});
+document.getElementById('copyAndOpenInstagram').addEventListener('click',()=>startInstagramOrder(makeOrderMessage([...cart.values()])));
+document.getElementById('copyOrderOnly').addEventListener('click',async()=>{
+  const ok=await copyOrderMessage(makeOrderMessage([...cart.values()]));
+  alert(ok?'Order message copied. Paste it into your Instagram chat.':'Select and copy the order message above.');
+});
 
 filters.forEach(button => {
   button.addEventListener('click', () => {
