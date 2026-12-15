@@ -665,6 +665,80 @@ footer {
   .shop-intro { margin-top: 0; }
 }
 
+
+
+/* BALANCED ART GALLERY — consistent cards, original artwork preserved */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px 24px;
+}
+
+.art-card:nth-child(n) {
+  grid-column: auto;
+  min-width: 0;
+}
+
+.art-card:nth-child(n) .art-image {
+  width: 100%;
+  height: clamp(250px, 29vw, 390px);
+  aspect-ratio: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+  background: #eee9e1;
+}
+
+.art-card:nth-child(n) .art-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform .5s ease;
+}
+
+.art-card:hover .art-image img {
+  transform: scale(1.02);
+}
+
+.art-meta {
+  align-items: flex-start;
+  min-height: 76px;
+}
+
+.art-meta h3 {
+  font-size: clamp(19px, 1.8vw, 24px);
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 14px;
+  }
+
+  .art-card:nth-child(n) { grid-column: auto; }
+
+  .art-card:nth-child(n) .art-image {
+    height: clamp(190px, 48vw, 300px);
+    aspect-ratio: auto;
+    padding: 8px;
+  }
+
+  .art-meta { min-height: 68px; padding-top: 12px; }
+  .art-meta h3 { font-size: 18px; }
+  .art-meta p { font-size: 9px; }
+}
+
+@media (max-width: 360px) {
+  .gallery { gap: 26px 10px; }
+  .art-card:nth-child(n) .art-image { height: 190px; padding: 6px; }
+  .art-meta h3 { font-size: 16px; }
+}
+
 </style>
 </head>
 
@@ -748,22 +822,6 @@ footer {
           <p>ACRYLIC ON PAPER · 2026</p>
         </div>
         <span class="art-number">01</span>
-      </div>
-      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
-    </article>
-
-        <article class="art-card reveal" data-category="acrylic"
-      data-title="Colour Stories" data-medium="Acrylic · 2026"
-      data-description="A study in colour, composition and expression.">
-      <div class="art-image">
-        <img src="./img/artworks/modern.jpeg" alt="Colour Stories" loading="lazy">
-      </div>
-      <div class="art-meta">
-        <div>
-          <h3>Colour Stories</h3>
-          <p>ACRYLIC · 2026</p>
-        </div>
-        <span class="art-number">02</span>
       </div>
       <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
     </article>
@@ -852,7 +910,7 @@ footer {
       data-title="Windows to the Soul" data-medium="Original artwork · Details on request"
       data-description="Pencil study of an expressive eye.">
       <div class="art-image">
-        <img src="./img/artworks/girl.jpg" alt="Windows to the Soul" loading="lazy">
+        <img src="./img/artworks/windows-to-the-soul.webp" alt="Windows to the Soul" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -865,10 +923,42 @@ footer {
     </article>
 
     <article class="art-card reveal" data-category="artwork"
+      data-title="Rhythm in Motion" data-medium="Original artwork · Details on request"
+      data-description="A graceful study of classical dance.">
+      <div class="art-image">
+        <img src="./img/artworks/rhythm-in-motion.webp" alt="Rhythm in Motion" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Rhythm in Motion</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">08</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Crimson Grace" data-medium="Original artwork · Details on request"
+      data-description="A contemporary portrait in red.">
+      <div class="art-image">
+        <img src="./img/artworks/crimson-grace.webp" alt="Crimson Grace" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Crimson Grace</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">09</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
       data-title="Braided Reverie" data-medium="Original artwork · Details on request"
       data-description="A detailed pencil portrait.">
       <div class="art-image">
-        <img src="./img/artworks/girl_pencil.jpeg" alt="Braided Reverie" loading="lazy">
+        <img src="./img/artworks/braided-reverie.webp" alt="Braided Reverie" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -884,7 +974,7 @@ footer {
       data-title="Melody of Tradition" data-medium="Original artwork · Details on request"
       data-description="A colourful scene of traditional musicians.">
       <div class="art-image">
-        <img src="./img/artworks/festive.jpg" alt="Melody of Tradition" loading="lazy">
+        <img src="./img/artworks/melody-of-tradition.webp" alt="Melody of Tradition" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -900,7 +990,7 @@ footer {
       data-title="Under the Evening Glow" data-medium="Original artwork · Details on request"
       data-description="A warm night scene beneath a street lamp.">
       <div class="art-image">
-        <img src="./img/artworks/lamp.jpg" alt="Under the Evening Glow" loading="lazy">
+        <img src="./img/artworks/under-the-evening-glow.webp" alt="Under the Evening Glow" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -916,7 +1006,7 @@ footer {
       data-title="Where the Sky Meets Stillness" data-medium="Original artwork · Details on request"
       data-description="A tranquil sunset landscape.">
       <div class="art-image">
-        <img src="./img/artworks/boat.jpg" alt="Where the Sky Meets Stillness" loading="lazy">
+        <img src="./img/artworks/where-sky-meets-stillness.webp" alt="Where the Sky Meets Stillness" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -929,10 +1019,90 @@ footer {
     </article>
 
     <article class="art-card reveal" data-category="artwork"
+      data-title="A Quiet Conversation" data-medium="Original artwork · Details on request"
+      data-description="Two figures sharing a tender moment.">
+      <div class="art-image">
+        <img src="./img/artworks/a-quiet-conversation.webp" alt="A Quiet Conversation" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>A Quiet Conversation</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">14</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Blue Serenity" data-medium="Original artwork · Details on request"
+      data-description="A serene Buddha portrait in blue.">
+      <div class="art-image">
+        <img src="./img/artworks/blue-serenity.webp" alt="Blue Serenity" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Blue Serenity</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">15</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="The Spirit of Strength" data-medium="Original artwork · Details on request"
+      data-description="A bold, expressive portrait of Hanuman.">
+      <div class="art-image">
+        <img src="./img/artworks/spirit-of-strength.webp" alt="The Spirit of Strength" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>The Spirit of Strength</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">16</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Flute of the Forest" data-medium="Original artwork · Details on request"
+      data-description="A colourful depiction of Krishna with his flute.">
+      <div class="art-image">
+        <img src="./img/artworks/flute-of-the-forest.webp" alt="Flute of the Forest" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Flute of the Forest</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">17</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="A Story in Two Colours" data-medium="Original artwork · Details on request"
+      data-description="A folk-inspired portrait of Radha and Krishna.">
+      <div class="art-image">
+        <img src="./img/artworks/a-story-in-two-colours.webp" alt="A Story in Two Colours" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>A Story in Two Colours</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">18</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
       data-title="Love in a Single Line" data-medium="Original artwork · Details on request"
       data-description="A continuous-line romantic composition.">
       <div class="art-image">
-        <img src="./img/artworks/single_line.jpeg" alt="Love in a Single Line" loading="lazy">
+        <img src="./img/artworks/love-in-a-single-line.webp" alt="Love in a Single Line" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -945,10 +1115,42 @@ footer {
     </article>
 
     <article class="art-card reveal" data-category="artwork"
+      data-title="The Calm Within" data-medium="Original artwork · Details on request"
+      data-description="A detailed graphite portrait of Buddha.">
+      <div class="art-image">
+        <img src="./img/artworks/the-calm-within.webp" alt="The Calm Within" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>The Calm Within</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">20</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
+      data-title="Geometric Muse" data-medium="Original artwork · Details on request"
+      data-description="A bold geometric interpretation of a woman.">
+      <div class="art-image">
+        <img src="./img/artworks/geometric-muse.webp" alt="Geometric Muse" loading="lazy">
+      </div>
+      <div class="art-meta">
+        <div>
+          <h3>Geometric Muse</h3>
+          <p>ORIGINAL ARTWORK</p>
+        </div>
+        <span class="art-number">21</span>
+      </div>
+      <div class="art-price">Price on request <span>INR · Shipping extra</span></div>
+    </article>
+
+    <article class="art-card reveal" data-category="artwork"
       data-title="Little Worlds of Colour" data-medium="Original artwork · Details on request"
       data-description="A playful collection of miniature art studies.">
       <div class="art-image">
-        <img src="./img/artworks/miniature.jpeg" alt="Little Worlds of Colour" loading="lazy">
+        <img src="./img/artworks/little-worlds-of-colour.webp" alt="Little Worlds of Colour" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -964,7 +1166,7 @@ footer {
       data-title="Garden of Blue" data-medium="Original artwork · Details on request"
       data-description="A vivid blue-green floral composition.">
       <div class="art-image">
-        <img src="./img/artworks/lotus.jpeg" alt="Garden of Blue" loading="lazy">
+        <img src="./img/artworks/garden-of-blue.webp" alt="Garden of Blue" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
@@ -980,7 +1182,7 @@ footer {
       data-title="Elegance in Detail" data-medium="Original artwork · Details on request"
       data-description="A delicate pencil study of hair and jewellery.">
       <div class="art-image">
-        <img src="./img/artworks/krishna_bw.jpeg" alt="Elegance in Detail" loading="lazy">
+        <img src="./img/artworks/elegance-in-detail.webp" alt="Elegance in Detail" loading="lazy">
       </div>
       <div class="art-meta">
         <div>
